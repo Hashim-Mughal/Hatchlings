@@ -179,3 +179,61 @@ header { display: flex; flex-wrap: wrap; justify-content: space-between; align-i
 /* the other mode opens as a circle, see App.jsx */
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 
+@media (max-width: 700px) {
+    .catalogue { padding: 24px 16px 16px; }
+    .find { width: 100%; }
+    .find input { flex: 1; }
+    .cards { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .card-open { padding: 12px; }
+    .tear { height: 230px; }
+    .tear .egg-button { width: 118px; }
+    .world { padding: 18px 16px 20px; }
+    .world h1 { font-size: 32px; }
+    .tabs { align-self: stretch; }
+    .tabs button { flex: 1; padding: 0 4px; font-size: 15px; }
+    .message { font-size: 19px; }
+    .herd { margin: 0 -16px; padding: 60px 16px 16px; }
+    .nest, .monster { width: 118px; }
+    .monster.stage-2, .monster.stage-3 { width: 150px; }
+    .nest .egg-button { width: 100px; }
+    .buy { width: 112px; }
+    .care-info { min-width: 100%; }
+    .care .solid, .care .outline { flex: 1; padding: 0 10px; }
+    .sheet { padding: 16px; }
+    .picks { max-height: 40vh; }
+    .picks, .kinds { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+    .picks button, .kinds li { padding: 8px 4px; }
+    .ring { gap: 12px; }
+    .fighter { width: 48%; }
+    .body { max-width: max(100px, calc((100vh - 600px) * 1.09)); }
+    .fighter-info { padding: 10px; }
+    .moves { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+}
+/* low windows: small laptops and phones held sideways */
+@media (max-height: 700px) {
+    .catalogue { padding-top: 26px; padding-bottom: 12px; }
+    .cards { margin-top: 20px; }
+    .card .monster-art { max-width: 145px; }
+    .tear { height: 240px; }
+    .world { padding-top: 16px; padding-bottom: 18px; }
+    .tabs { margin-top: 12px; }
+    .message { margin-top: 8px; }
+    .herd { padding-top: 60px; }
+    .log { margin: 10px 0; }
+}
+@media (max-height: 500px) {
+    .world h1 { font-size: 26px; }
+    .found { font-size: 15px; }
+    .message { min-height: 26px; font-size: 18px; }
+    .herd { padding: 20px 32px 8px; }
+    .nest, .monster, .monster.stage-2, .monster.stage-3 { width: 96px; }
+    .nest .egg-button { width: 80px; }
+    .buy { width: 92px; padding: 12px 4px; }
+    .care { padding: 8px 16px; }
+    .fighter { display: flex; align-items: center; gap: 10px; }
+    .rival { flex-direction: row-reverse; }
+    .fighter-info { flex: 1; padding: 8px 12px; }
+    .body { flex: none; width: 84px; margin: 0; }
+    .log { margin: 6px 0; font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .damage { opacity: 1; } }
