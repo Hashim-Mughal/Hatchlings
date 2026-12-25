@@ -4,7 +4,7 @@
 
 A monster collection with two designs. Light mode is a simple catalogue, dark mode is a game with the same monsters.
 
-Built with React, a small Node.js API and MongoDB. Every player gets a save code, which opens the same game on another device.
+Built with the MERN stack: MongoDB, Express, React and Node.js. Every player gets a save code, which opens the same game on another device.
 
 ## Run it
 
@@ -33,8 +33,9 @@ The save code is sent in the `x-save-code` header.
 
 | File | Content |
 |---|---|
-| api/save.js | Entry point of the API |
-| server/db.js, server/saves.js | MongoDB connection, checking and storing games |
+| api/index.js | Starts the Express app on Vercel |
+| server/app.js, server/saves.js | Express app, routes and checks |
+| server/db.js | MongoDB connection |
 | src/cloud.js, src/code.js | Sends the game to the API, save codes |
 | src/App.jsx | Saved state and switching between the modes |
 | src/game.js | All rules: levels, eggs, battles, coins, badges, saving |
