@@ -6,11 +6,12 @@ import Forest from "./Forest.jsx";
 import Battle from "./Battle.jsx";
 import Collection from "./Collection.jsx";
 import Badges from "./Badges.jsx";
+import SaveCode from "./SaveCode.jsx";
 
-const TABS = { forest: "Forest", battle: "Battle", collection: "Collection", badges: "Badges" };
+const TABS = { forest: "Forest", battle: "Battle", collection: "Collection", badges: "Badges", save: "Save" };
 
 // dark mode: the same monsters, awake
-export default function World({ state, dispatch, onLeave }) {
+export default function World({ state, dispatch, cloud, onLeave }) {
     const [tab, setTab] = useState("forest");
     const [chosenId, setChosenId] = useState(null);
     const chosen = state.monsters.find(m => m.id === chosenId) || state.monsters.find(m => m.star) || state.monsters[0];
@@ -47,6 +48,7 @@ export default function World({ state, dispatch, onLeave }) {
             {tab === "battle" && <Battle monsters={state.monsters} chosen={chosen} onChoose={setChosenId} dispatch={dispatch} />}
             {tab === "collection" && <Collection found={state.found} />}
             {tab === "badges" && <Badges state={state} dispatch={dispatch} />}
+            {tab === "save" && <SaveCode {...cloud} />}
         </main>
     );
 }

@@ -158,6 +158,8 @@ function change(state, action) {
             const streak = state.lastGift === action.yesterday ? state.streak + 1 : 1;
             return { ...state, streak, lastGift: action.today, coins: state.coins + giftCoins(streak), news: `Day ${streak}: ${giftCoins(streak)} coins` };
         }
+        case "load":
+            return { ...action.game, mode: state.mode, news: action.news };
         case "reset":
             return { ...START, mode: state.mode };
         default:

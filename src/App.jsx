@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useReducer } from "react";
 import { flushSync } from "react-dom";
+import { useCloudSave } from "./cloud.js";
 import { load, reducer, save } from "./game.js";
 import { lessMotion } from "./effects.js";
 import Catalogue from "./components/Catalogue.jsx";
@@ -7,6 +8,8 @@ import World from "./components/World.jsx";
 
 export default function App() {
     const [state, dispatch] = useReducer(reducer, undefined, load);
+
+    const cloud = useCloudSave(state, dispatch);
 
     useEffect(() => save(state), [state]);
     useLayoutEffect(() => { document.documentElement.dataset.mode = state.mode; }, [state.mode]);
@@ -36,5 +39,5 @@ export default function App() {
 
     return state.mode === "light"
         ? <Catalogue state={state} dispatch={dispatch} onEnter={e => switchMode("dark", e)} />
-        : <World state={state} dispatch={dispatch} onLeave={e => switchMode("light", e)} />;
+        : <World state={state} dispatch={dispatch} cloud={cloud} onLeave={e => switchMode("light", e)} />;
 }
